@@ -4,8 +4,6 @@
 
 ### _From Basic Syntax to Principal Systems Engineer_
 
-<!-- Level 1: Core Toolchain & Fundamentals (Junior) -->
-
 <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.24%2B_Toolchain-00ADD8?logo=go&logoColor=white" alt="Go Toolchain" /></a>
 <a href="https://pkg.go.dev/std"><img src="https://img.shields.io/badge/Standard_Lib-Zero_Dependency-007D9C?logo=go&logoColor=white" alt="Standard Library" /></a>
 <a href="https://golangci-lint.run"><img src="https://img.shields.io/badge/Linter-golangci--lint-FF7F00?logo=checkmarx&logoColor=white" alt="golangci-lint" /></a>
@@ -23,9 +21,14 @@
 <a href="https://prometheus.io"><img src="https://img.shields.io/badge/Metrics-Prometheus_%26_OTel-E6522C?logo=prometheus&logoColor=white" alt="Prometheus" /></a>
 
 <p align="center">
-  <b>Authored by a Principal / Staff Engineer & Senior Technical Instructor</b><br>
+  <b>Authored by Deepansh Gangwar</b> • Technical Instructor<br>
   <i>"No decorative fluff. Only the exact tools, compiler internals, and runtimes used in Go engineering from day 1 syntax to planetary scale."</i>
 </p>
+
+<a href="https://deepansh-dev.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-deepansh--dev.vercel.app-000000?logo=vercel&logoColor=white" alt="Portfolio" /></a>
+<a href="https://github.com/mr-deepansh"><img src="https://img.shields.io/badge/GitHub-deepansh--dev-181717?logo=github&logoColor=white" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/deepansh-gangwar"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:deepanshgangwar7037@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?logo=gmail&logoColor=white" alt="Email" /></a>
 
 [⚡ Quickstart & Runner](#-quickstart--running-scripts) •
 [🗺️ Learning Roadmap](#-the-master-learning-roadmap) •
@@ -633,5 +636,11 @@ if err != nil {
 
 **Code with Clarity. Allocate with Intention. Scale with Confidence.**
 _Crafted for Engineers who care about the Craft._
+
+<br>
+
+<a href="https://deepansh-dev.vercel.app/"><img src="https://img.shields.io/badge/🌐_Portfolio-Visit_Now-000000?logo=vercel&logoColor=white" alt="Portfolio" /></a>
+<a href="https://github.com/deepansh-dev"><img src="https://img.shields.io/badge/⭐_Star_Repo-GitHub-181717?logo=github&logoColor=white" alt="Star Repo" /></a>
+<a href="https://linkedin.com/in/deepansh-dev"><img src="https://img.shields.io/badge/💼_LinkedIn-Connect-0A66C2?logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 
 </div>
