@@ -92,14 +92,14 @@ We provide battle-tested automation scripts out of the box so you never have to 
 Use the built-in [`run.ps1`](./run.ps1) script located in the repository root. It auto-detects your Go toolchain path, executes code, runs race detectors, and runs benchmarks.
 
 ```powershell
-# Run any exercise (defaults to 01_basics/01_basic.go)
-.\run.ps1 01_basics\01_basic.go
+# Run any exercise (defaults to phase_01_foundations/01_hello/01_hello.go)
+.\run.ps1 phase_01_foundations\01_hello\01_hello.go
 
 # Run with the ThreadSanitizer Race Detector (detect data races)
-.\run.ps1 -Race 01_basics\01_basic.go
+.\run.ps1 -Race phase_01_foundations\01_hello\01_hello.go
 
 # Run Compiler Escape Analysis (inspect Stack vs Heap allocations)
-.\run.ps1 -Escape 01_basics\01_basic.go
+.\run.ps1 -Escape phase_01_foundations\01_hello\01_hello.go
 
 # Run all unit tests with code coverage percentage
 .\run.ps1 -Test
@@ -128,13 +128,13 @@ For Linux, macOS, WSL, or Git Bash users, a pre-configured [`Makefile`](./Makefi
 make help
 
 # Run a specific file
-make run FILE=01_basics/01_basic.go
+make run FILE=phase_01_foundations/01_hello/01_hello.go
 
 # Run with Race Detector enabled
-make race FILE=03_concurrency/worker_pool.go
+make race FILE=phase_03_concurrency/worker_pool.go
 
 # Inspect escape analysis
-make escape FILE=01_basics/01_basic.go
+make escape FILE=phase_01_foundations/01_hello/01_hello.go
 
 # Run all unit tests
 make test
@@ -157,13 +157,13 @@ If you prefer using the standard Go CLI directly:
 go mod tidy
 
 # 2. Run a standalone file
-go run 01_basics/01_basic.go
+go run phase_01_foundations/01_hello/01_hello.go
 
 # 3. Detect Concurrency Data Races (MANDATORY before merging)
 go run -race ./...
 
 # 4. View compiler escape analysis (does it escape to heap?)
-go build -gcflags="-m -m" ./01_basics/
+go build -gcflags="-m -m" ./phase_01_foundations/
 
 # 5. Run benchmarks showing memory allocations per operation
 go test -bench=. -benchmem -count=3 ./...
@@ -242,7 +242,7 @@ flowchart TD
 - [ ] **Configure Environment Variables**: Set `GOROOT`, `GOPATH` (`~/go`), and verify `PATH` includes `$GOPATH/bin`.
 - [ ] **VS Code Setup**: Install official `golang.Go` extension + enable `gopls` language server.
 - [ ] **Static Linters**: Install `golangci-lint` (`go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest`).
-- [ ] **First Execution**: Run `.\run.ps1 01_basics\01_basic.go` and verify output.
+- [ ] **First Execution**: Run `.\run.ps1 phase_01_foundations\01_hello\01_hello.go` and verify output.
 - [ ] **Module Initialization**: Understand `go.mod` (module name, directives) and `go.sum` (cryptographic checksums).
 
 💡 **Staff Engineer Tip**: Never disable `gopls` or ignore `go vet` warnings. In Go, code style is enforced by compiler and toolchain conventions (`gofmt`), completely eliminating bikeshedding debates in team code reviews.
@@ -522,7 +522,7 @@ This repository adopts the industry-standard **Standard Go Project Layout**, des
 
 ```text
 D:\GO_Lang/
-├── 01_basics/                    # Phase 01: Language Fundamentals & Memory
+├── phase_01_foundations/         # Phase 01: Language Fundamentals & Memory
 │   ├── 01_hello/                 # Hello World - First Go Program
 │   ├── 02_variables/             # Variables & Zero Values
 │   ├── 03_constants/             # Constants & Iota
@@ -532,15 +532,15 @@ D:\GO_Lang/
 │   ├── 07_pointers/              # Pointers & Pass-by-Value
 │   ├── 08_control_flow/          # If, Switch, For Loops
 │   └── 09_functions/             # Functions & Multiple Returns
-├── 02_structs/                   # Phase 02: Structs, Interfaces & Custom Errors
+├── phase_02_structs_interfaces/  # Phase 02: Structs, Interfaces & Custom Errors
 │   ├── 01_structs/               # Structs & Value vs Pointer Receivers
 │   ├── 02_interfaces/            # Interfaces & Duck Typing
 │   └── 03_errors/                # Custom Errors, Wrapping, Is/As
-├── 03_concurrency/               # Phase 03: Goroutines, Channels, Worker Pools
-├── 04_backend_api/               # Phase 04: HTTP Handlers, Routing & Middlewares
-├── 05_database/                  # Phase 05: SQL Connection Pool, Migrations & Repos
-├── 06_performance/               # Phase 06: Benchmarks, pprof Profiling & Escape Analysis
-├── 07_distributed/               # Phase 07: gRPC, Message Queues & Microservices
+├── phase_03_concurrency/         # Phase 03: Goroutines, Channels, Worker Pools
+├── phase_04_backend_api/         # Phase 04: HTTP Handlers, Routing & Middlewares
+├── phase_05_database/            # Phase 05: SQL Connection Pool, Migrations & Repos
+├── phase_06_performance/         # Phase 06: Benchmarks, pprof Profiling & Escape Analysis
+├── phase_07_distributed/         # Phase 07: gRPC, Message Queues & Microservices
 │
 ├── cmd/                          # Application entry points (main packages)
 ├── internal/                     # Private application logic (compiler enforced)
@@ -638,7 +638,7 @@ if err != nil {
 
 ```bash
 # Verify your installation right now:
-.\run.ps1 01_basics\01_basic.go
+.\run.ps1 phase_01_foundations\01_hello\01_hello.go
 ```
 
 <div align="center">
