@@ -523,8 +523,19 @@ This repository adopts the industry-standard **Standard Go Project Layout**, des
 ```text
 D:\GO_Lang/
 ├── 01_basics/                    # Phase 01: Language Fundamentals & Memory
-│   └── 01_basic.go               # First runnable program & structure
-├── 02_core_types/                # Phase 02: Structs, Interfaces & Custom Errors
+│   ├── 01_hello/                 # Hello World - First Go Program
+│   ├── 02_variables/             # Variables & Zero Values
+│   ├── 03_constants/             # Constants & Iota
+│   ├── 04_data_types/            # Primitive Types & Type Conversions
+│   ├── 05_arrays_slices/         # Arrays vs Slices & 24-byte Header
+│   ├── 06_maps/                  # Maps & Hash Tables
+│   ├── 07_pointers/              # Pointers & Pass-by-Value
+│   ├── 08_control_flow/          # If, Switch, For Loops
+│   └── 09_functions/             # Functions & Multiple Returns
+├── 02_structs/                   # Phase 02: Structs, Interfaces & Custom Errors
+│   ├── 01_structs/               # Structs & Value vs Pointer Receivers
+│   ├── 02_interfaces/            # Interfaces & Duck Typing
+│   └── 03_errors/                # Custom Errors, Wrapping, Is/As
 ├── 03_concurrency/               # Phase 03: Goroutines, Channels, Worker Pools
 ├── 04_backend_api/               # Phase 04: HTTP Handlers, Routing & Middlewares
 ├── 05_database/                  # Phase 05: SQL Connection Pool, Migrations & Repos
