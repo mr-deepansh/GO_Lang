@@ -18,7 +18,7 @@ type User struct {
 
 // Admin embeds User (composition, not inheritance)
 type Admin struct {
-	User      // Embedded struct (promotes fields)
+	User // Embedded struct (promotes fields)
 	Role string
 }
 
@@ -26,19 +26,19 @@ func main() {
 	// ============================================
 	// PART 1: STRUCT INITIALIZATION
 	// ============================================
-	
+
 	// Zero value initialization
 	var u1 User
 	fmt.Printf("Zero value: %+v\n", u1)
-	
+
 	// Named field initialization (recommended)
 	u2 := User{Name: "Alice", Age: 25}
 	fmt.Printf("Named init: %+v\n", u2)
-	
+
 	// Positional initialization (not recommended for clarity)
 	u3 := User{"Bob", 30}
 	fmt.Printf("Positional: %+v\n", u3)
-	
+
 	// Pointer initialization
 	u4 := &User{Name: "Charlie", Age: 35}
 	fmt.Printf("Pointer: %+v (type: %T)\n", u4, u4)
@@ -46,13 +46,13 @@ func main() {
 	// ============================================
 	// PART 2: METHODS (VALUE vs POINTER)
 	// ============================================
-	
+
 	user := User{Name: "Deepansh", Age: 21}
-	
+
 	// Value receiver - returns modified copy
 	user.UpdateAgeValue(22)
 	fmt.Printf("\nAfter UpdateAgeValue: %+v (unchanged)\n", user)
-	
+
 	// Pointer receiver - modifies original
 	user.UpdateAgePointer(22)
 	fmt.Printf("After UpdateAgePointer: %+v (changed)\n", user)
@@ -60,12 +60,12 @@ func main() {
 	// ============================================
 	// PART 3: COMPOSITION (EMBEDDING)
 	// ============================================
-	
+
 	admin := Admin{
 		User: User{Name: "Admin", Age: 30},
 		Role: "SuperAdmin",
 	}
-	
+
 	// Access promoted fields directly
 	fmt.Printf("\nAdmin name: %s (from embedded User)\n", admin.Name)
 	fmt.Printf("Admin details: %+v\n", admin)

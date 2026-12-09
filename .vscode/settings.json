@@ -1,0 +1,38 @@
+{
+  // =============================================================================
+  // Go Language Settings - Enterprise Configuration
+  // =============================================================================
+  
+  // Go Language Server
+  "go.useLanguageServer": true,
+  "gopls": {
+    "ui.semanticAnalysis": true,
+    "ui.completion.usePlaceholders": true,
+    "ui.diagnostic.staticcheck": true,
+    "formatting.gofumpt": true
+  },
+  
+  // Format on Save
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "golang.go",
+    "editor.tabSize": 2,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  
+  // Go Tools
+  "go.formatTool": "goimports",
+  "go.lintTool": "golangci-lint",
+  "go.lintOnSave": "package",
+  "go.vetOnSave": "package",
+  
+  // Testing
+  "go.testFlags": ["-v", "-race"],
+  "go.testTimeout": "30s",
+  "go.coverMode": "atomic",
+  
+  // linting
+  "go.lintFlags": ["--fast"]
+}

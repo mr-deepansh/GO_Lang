@@ -188,6 +188,94 @@ air
 
 ---
 
+### 5. Code Formatting & Linting (Enterprise Grade)
+
+This project uses industry-standard Go tooling for code quality. **Note: Go does NOT use Prettier** - it has its own formatter.
+
+#### Available Tools
+
+| Tool | Purpose | Badge |
+|------|---------|-------|
+| `gofmt` | Official Go formatter (built-in) | <img src="https://img.shields.io/badge/gofmt-Standard_Tool-00ADD8?logo=go&logoColor=white" alt="gofmt" /> |
+| `goimports` | Import management + formatting | <img src="https://img.shields.io/badge/goimports-Organize_Imports-007D9C?logo=go&logoColor=white" alt="goimports" /> |
+| `golangci-lint` | 50+ linters aggregator | <img src="https://img.shields.io/badge/golangci--lint-50+_Linters-FF7F00?logo=checkmarx&logoColor=white" alt="golangci-lint" /> |
+
+#### Windows (PowerShell / CMD / Git Bash)
+
+```powershell
+# Install all required tools (one-time)
+go install golang.org/x/tools/cmd/goimports@latest
+go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+
+# Format all code (gofmt + goimports)
+gofmt -s -w .
+goimports -w -local github.com/mr-deepansh/go-mastery .
+
+# Run linting (fast mode)
+golangci-lint run --fast --config=.golangci.yml ./...
+
+# Run linting (full analysis)
+golangci-lint run --config=.golangci.yml ./...
+
+# Or use the provided script
+.\tools.bat format
+.\tools.bat lint
+```
+
+#### Unix / macOS / Linux (Make)
+
+```bash
+# Install all required tools
+make install-tools
+
+# Format code
+make format
+
+# Run linting (fast mode)
+make lint
+
+# Run linting (full analysis)
+make lint-full
+
+# Run all CI checks
+make ci
+```
+
+#### Pre-commit Hooks
+
+```bash
+# Install pre-commit (requires Python)
+pip install pre-commit
+
+# Install hooks
+pre-commit install
+
+# Run manually on all files
+pre-commit run --all-files
+```
+
+#### VS Code Integration
+
+Auto-formatting is enabled on save. Just install the `golang.go` extension and everything works automatically!
+
+---
+
+### 6. Quick Command Reference
+
+| Command | PowerShell / CMD | Unix / Make | Description |
+|---------|------------------|-------------|-------------|
+| **Run file** | `go run <file>` | `make run FILE=<path>` | Execute a Go file |
+| **Run with race detector** | `go run -race <file>` | `make race FILE=<path>` | Detect data races |
+| **Run tests** | `go test -v -race ./...` | `make test` | Run all tests with coverage |
+| **Format code** | `gofmt -s -w .` | `make format` | Format all Go files |
+| **Organize imports** | `goimports -w .` | (included in format) | Organize imports |
+| **Lint code** | `golangci-lint run --fast` | `make lint` | Static analysis |
+| **Run benchmarks** | `go test -bench=. -benchmem` | `make bench` | Performance benchmarks |
+| **Clean cache** | `go clean -cache` | `make clean` | Clear build cache |
+| **Install tools** | (manual install) | `make install-tools` | Install dev tools |
+
+---
+
 ## 🗺️ The Master Learning Roadmap
 
 ### Visual Learning Progression

@@ -1,0 +1,70 @@
+# =============================================================================
+# Pre-commit Configuration - Enterprise Go Project
+# =============================================================================
+# Install: pip install pre-commit
+# Run: pre-commit install
+# Manual run: pre-commit run --all-files
+
+repos:
+  # Go Formatting & Linting
+  - repo: https://github.com/tekwizely/pre-commit-golang
+    rev: v1.0.0-rc.1
+    hooks:
+      - id: go-fmt
+        name: Go Format (gofmt)
+        
+      - id: go-imports
+        name: Go Imports
+        args: [-local=github.com/mr-deepansh/go-mastery]
+        
+      - id: go-vet
+        name: Go Vet
+        
+      - id: golangci-lint
+        name: golangci-lint
+        args: [--config=.golangci.yml, --fast]
+        
+      - id: go-unit-tests
+        name: Go Unit Tests
+        args: [-race, -v]
+
+  # General Checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        name: Trim Trailing Whitespace
+        
+      - id: end-of-file-fixer
+        name: Fix End of Files
+        
+      - id: check-yaml
+        name: Check YAML
+        
+      - id: check-json
+        name: Check JSON
+        
+      - id: check-merge-conflict
+        name: Check Merge Conflicts
+        
+      - id: check-case-conflict
+        name: Check Case Conflicts
+        
+      - id: detect-private-key
+        name: Detect Private Keys
+
+  # Security
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        name: Detect Secrets
+        args: ['--baseline', '.secrets.baseline']
+
+# CI Configuration
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+    for more information, see https://pre-commit.ci
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_branch: main

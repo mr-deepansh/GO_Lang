@@ -8,8 +8,8 @@ import "fmt"
 func main() {
 	// Print to stdout - fmt package handles formatting
 	fmt.Println("Hello, Go!")
-	
-	/* 
+
+	/*
 		Key Concepts:
 		1. Every Go file starts with 'package' declaration
 		2. 'package main' = executable program (not a library)

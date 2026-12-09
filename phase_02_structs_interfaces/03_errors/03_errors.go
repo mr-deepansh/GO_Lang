@@ -43,28 +43,28 @@ func main() {
 	// ============================================
 	// PART 1: BASIC ERROR HANDLING
 	// ============================================
-	
+
 	if err := process(5); err != nil {
 		fmt.Printf("Error: %v\n", err)
 	}
-	
+
 	// ============================================
 	// PART 2: WRAPPING ERRORS
 	// ============================================
-	
+
 	if err := fetchUser(999); err != nil {
 		fmt.Printf("\nWrapped error: %v\n", err)
-		
+
 		// Check if error wraps a specific error
 		if errors.Is(err, ErrNotFound) {
 			fmt.Println("  -> It's a NotFound error!")
 		}
 	}
-	
+
 	// ============================================
 	// PART 3: CUSTOM ERROR TYPES
 	// ============================================
-	
+
 	err := validate(-1)
 	if err != nil {
 		// Type assertion to access custom fields

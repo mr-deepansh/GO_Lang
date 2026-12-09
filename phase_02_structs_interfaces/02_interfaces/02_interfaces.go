@@ -39,36 +39,36 @@ func main() {
 	// ============================================
 	// PART 1: POLYMORPHISM WITH INTERFACES
 	// ============================================
-	
+
 	animals := []Speaker{
 		Animal{Name: "Dog"},
 		Robot{Model: "R2D2"},
 	}
-	
+
 	for _, a := range animals {
 		fmt.Println(a.Speak())
 	}
-	
+
 	// ============================================
 	// PART 2: EMPTY INTERFACE (any type)
 	// ============================================
-	
+
 	// interface{} can hold any value
 	var x interface{} = 42
 	fmt.Printf("x = %v (type: %T)\n", x, x)
-	
+
 	x = "hello"
 	fmt.Printf("x = %v (type: %T)\n", x, x)
-	
+
 	// Type assertion: extract underlying value
 	if str, ok := x.(string); ok {
 		fmt.Printf("String value: %s\n", str)
 	}
-	
+
 	// ============================================
 	// PART 3: TYPE SWITCH
 	// ============================================
-	
+
 	describe(42)
 	describe("hello")
 	describe(3.14)

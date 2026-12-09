@@ -16,7 +16,7 @@ import (
 )
 
 var (
-	ErrNotFound    = errors.New("resource not found")
+	ErrNotFound     = errors.New("resource not found")
 	ErrUnauthorized = errors.New("unauthorized access")
 )
 
@@ -24,31 +24,31 @@ func main() {
 	// ============================================
 	// PART 1: IF STATEMENT
 	// ============================================
-	
+
 	// Basic if
 	count := 10
 	if count > 5 {
 		fmt.Println("Count is greater than 5")
 	}
-	
+
 	// If with initialization (idiomatic Go!)
 	// Variable scoped to if-else block only
 	if num := 42; num > 40 {
 		fmt.Printf("%d is greater than 40\n", num)
 	}
 	// num not accessible here
-	
+
 	// If-else chain with error handling (most common pattern)
 	if err := process(-1); err != nil {
 		fmt.Printf("Error: %v\n", err)
 	} else {
 		fmt.Println("Process succeeded")
 	}
-	
+
 	// ============================================
 	// PART 2: SWITCH STATEMENT
 	// ============================================
-	
+
 	// Basic switch - no fallthrough (unlike C/Java)
 	day := 3
 	switch day {
@@ -61,7 +61,7 @@ func main() {
 	default:
 		fmt.Println("Weekend")
 	}
-	
+
 	// Switch without condition = switch true
 	x := 15
 	switch {
@@ -72,7 +72,7 @@ func main() {
 	default:
 		fmt.Println("Large number")
 	}
-	
+
 	// Switch with initialization
 	switch role := "admin"; role {
 	case "admin":
@@ -81,54 +81,54 @@ func main() {
 	case "user":
 		fmt.Println("Limited access")
 	}
-	
+
 	// ============================================
 	// PART 3: FOR - THE ONLY LOOP
 	// ============================================
-	
+
 	// Standard for loop
 	fmt.Println("\n=== For Loop Variants ===")
 	for i := 0; i < 3; i++ {
 		fmt.Printf("Iteration %d\n", i)
 	}
-	
+
 	// While-style (condition only)
 	n := 0
 	for n < 3 {
 		fmt.Printf("n = %d\n", n)
 		n++
 	}
-	
+
 	// Infinite loop (break to exit)
 	// for { } // Use with break/return inside
-	
+
 	// Range over slice (index & value)
 	colors := []string{"red", "green", "blue"}
 	for i, color := range colors {
 		fmt.Printf("colors[%d] = %s\n", i, color)
 	}
-	
+
 	// Range over map (key & value)
 	scores := map[string]int{"alice": 95, "bob": 87}
 	for name, score := range scores {
 		fmt.Printf("%s: %d\n", name, score)
 	}
-	
+
 	// Range - ignore value or index with _
 	for _, color := range colors {
 		fmt.Printf("Color: %s\n", color)
 	}
-	
+
 	// Range over string (runs, not bytes!)
 	str := "Go🚀"
 	for i, r := range str {
 		fmt.Printf("  Byte %d: rune %c (Unicode: %U)\n", i, r, r)
 	}
-	
+
 	// ============================================
 	// PART 4: BREAK, CONTINUE, LABELS
 	// ============================================
-	
+
 	// Break exits loop
 	for i := 0; i < 10; i++ {
 		if i == 3 {
@@ -136,7 +136,7 @@ func main() {
 		}
 		fmt.Printf("break test: i=%d\n", i)
 	}
-	
+
 	// Continue skips iteration
 	for i := 0; i < 5; i++ {
 		if i == 2 {
@@ -144,7 +144,7 @@ func main() {
 		}
 		fmt.Printf("continue test: i=%d\n", i)
 	}
-	
+
 	// Labels for nested loops
 outer:
 	for i := 0; i < 3; i++ {
@@ -156,11 +156,11 @@ outer:
 		}
 	}
 	fmt.Println("\nBroke out of outer loop")
-	
+
 	// ============================================
 	// PART 5: DEFER
 	// ============================================
-	
+
 	// Defer executes when function returns (LIFO order!)
 	fmt.Println("\n=== Defer (LIFO Order) ===")
 	defer fmt.Println("Deferred 1")
@@ -168,7 +168,7 @@ outer:
 	defer fmt.Println("Deferred 3") // Runs second!
 	fmt.Println("Main body")
 	// Output: Main body -> Deferred 3 -> Deferred 2 -> Deferred 1
-	
+
 	// Defer with function literal (captures arguments)
 	val := 10
 	defer func(v int) {
@@ -176,18 +176,18 @@ outer:
 	}(val)
 	val = 20 // Doesn't affect deferred call
 	// Prints 10, not 20
-	
+
 	// ============================================
 	// PART 6: PANIC & RECOVER (Last Resort!)
 	// ============================================
-	
+
 	// NEVER use panic for normal error handling
 	// Only for unrecoverable errors (missing config, invariant broken)
-	
+
 	// Safe function with recover
 	result := safeDivide(10, 0)
 	fmt.Printf("\nRecovered result: %d\n", result)
-	
+
 	// ============================================
 	// KEY TAKEAWAYS:
 	// ============================================
@@ -215,7 +215,7 @@ func safeDivide(a, b int) (result int) {
 			result = 0 // Set return value in defer
 		}
 	}()
-	
+
 	if b == 0 {
 		panic("division by zero") // Only for truly unrecoverable
 	}

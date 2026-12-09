@@ -22,18 +22,18 @@ func main() {
 	// ============================================
 	// PART 1: BASIC FUNCTIONS
 	// ============================================
-	
+
 	// Simple function call
 	greet("Go Developer")
-	
+
 	// Function with return value
 	result := double(21)
 	fmt.Printf("\ndouble(21) = %d\n", result)
-	
+
 	// ============================================
 	// PART 2: MULTIPLE RETURN VALUES
 	// ============================================
-	
+
 	// Go's signature feature: return (value, error)
 	quotient, remainder, err := divide(17, 5)
 	if err != nil {
@@ -41,82 +41,82 @@ func main() {
 	} else {
 		fmt.Printf("divide(17, 5) = quotient: %d, remainder: %d\n", quotient, remainder)
 	}
-	
+
 	// Error handling example
 	_, _, err = divide(10, 0)
 	if err != nil {
 		fmt.Printf("divide(10, 0) error: %v\n", err)
 	}
-	
+
 	// ============================================
 	// PART 3: NAMED RETURN VALUES
 	// ============================================
-	
+
 	// Named returns - initialized to zero values
 	// Use sparingly - can make code less clear
 	sum, count := sumValues(1, 2, 3, 4, 5)
 	fmt.Printf("\nsumValues(1,2,3,4,5) = %d, count = %d\n", sum, count)
-	
+
 	// ============================================
 	// PART 4: VARIADIC FUNCTIONS
 	// ============================================
-	
+
 	// Variable number of arguments (like fmt.Println)
 	total := addAll(1, 2, 3)
 	fmt.Printf("addAll(1,2,3) = %d\n", total)
-	
+
 	// Pass slice with ... operator
 	nums := []int{10, 20, 30}
 	total = addAll(nums...)
 	fmt.Printf("addAll(nums...) = %d\n", total)
-	
+
 	// ============================================
 	// PART 5: ANONYMOUS FUNCTIONS & CLOSURES
 	// ============================================
-	
+
 	// Anonymous function assigned to variable
 	square := func(n int) int {
 		return n * n
 	}
 	fmt.Printf("\nsquare(5) = %d\n", square(5))
-	
+
 	// Closure: captures variables from outer scope
 	counter := makeCounter()
 	fmt.Printf("Counter: %d\n", counter()) // 1
 	fmt.Printf("Counter: %d\n", counter()) // 2
 	fmt.Printf("Counter: %d\n", counter()) // 3
-	
+
 	// ============================================
 	// PART 6: FUNCTIONS AS VALUES
 	// ============================================
-	
+
 	// Functions can be passed as arguments
 	numbers := []int{1, 2, 3, 4, 5}
 	transformed := mapSlice(numbers, func(n int) int {
 		return n * 10
 	})
 	fmt.Printf("\nmapSlice([1,2,3,4,5], *10) = %v\n", transformed)
-	
+
 	// Function type as parameter
 	fmt.Printf("calculate(10, 5, add) = %d\n", calculate(10, 5, add))
 	fmt.Printf("calculate(10, 5, subtract) = %d\n", calculate(10, 5, subtract))
-	
+
 	// ============================================
 	// PART 7: DEFER
 	// ============================================
-	
+
 	// Defer executes when function returns (LIFO order)
 	fmt.Println("\n=== Defer Example ===")
 	processFile("data.txt")
-	
+
 	// ============================================
 	// PART 8: INIT FUNCTIONS
 	// ============================================
-	
+
 	// init() runs before main() - for initialization
 	// Multiple init() allowed, run in declaration order
 	fmt.Printf("\nApp initialized with version: %s\n", appVersion)
-	
+
 	// ============================================
 	// KEY TAKEAWAYS:
 	// ============================================
@@ -200,7 +200,7 @@ func calculate(a, b int, op Operation) int {
 func processFile(filename string) {
 	fmt.Printf("Opening file: %s\n", filename)
 	defer fmt.Printf("Closing file: %s\n", filename) // Runs when function exits
-	
+
 	fmt.Println("Processing file contents...")
 	// Multiple defers stack in LIFO order
 	defer fmt.Println("  [Cleanup] Flushing buffers...")
