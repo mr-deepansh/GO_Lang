@@ -1,51 +1,32 @@
 # =============================================================================
-# EditorConfig - Cross-Editor Configuration
+# EDITORCONFIG — CROSS-PLATFORM DEVELOPMENT STANDARDS
 # =============================================================================
+# Windows | Linux | macOS | Docker | CI/CD
 # https://editorconfig.org
 
 root = true
 
-# Default settings for all files
+# Common file standards
 [*]
 charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
-indent_style = tab
-indent_size = 4
-
-# Go files
-[*.go]
-indent_style = tab
+indent_style = space
 indent_size = 2
+
+# Go source, modules and workspaces
+[*.{go,mod,work}]
+indent_style = tab
+indent_size = tab
 tab_width = 2
 
-# YAML files
-[*.{yaml,yml}]
-indent_style = space
-indent_size = 2
+# Makefiles require actual tabs
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = tab
+tab_width = 2
 
-# JSON files
-[*.json]
-indent_style = space
-indent_size = 2
-
-# Markdown files
+# Markdown preserves intentional trailing whitespace
 [*.md]
 trim_trailing_whitespace = false
-max_line_length = off
-
-# Makefile
-[Makefile]
-indent_style = tab
-
-# PowerShell scripts
-[*.ps1]
-indent_style = space
-indent_size = 4
-end_of_line = crlf
-
-# Shell scripts
-[*.sh]
-indent_style = space
-indent_size = 2

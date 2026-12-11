@@ -1,38 +1,31 @@
 {
-  // =============================================================================
-  // Go Language Settings - Enterprise Configuration
-  // =============================================================================
-  
-  // Go Language Server
-  "go.useLanguageServer": true,
-  "gopls": {
-    "ui.semanticAnalysis": true,
-    "ui.completion.usePlaceholders": true,
-    "ui.diagnostic.staticcheck": true,
-    "formatting.gofumpt": true
-  },
-  
-  // Format on Save
+  // ==========================================================================
+  // GO — WORKSPACE FORMATTING
+  // ==========================================================================
+
   "[go]": {
-    "editor.formatOnSave": true,
     "editor.defaultFormatter": "golang.go",
-    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.organizeImports": "explicit"
     }
   },
-  
-  // Go Tools
-  "go.formatTool": "goimports",
-  "go.lintTool": "golangci-lint",
-  "go.lintOnSave": "package",
-  "go.vetOnSave": "package",
-  
-  // Testing
-  "go.testFlags": ["-v", "-race"],
-  "go.testTimeout": "30s",
-  "go.coverMode": "atomic",
-  
-  // linting
-  "go.lintFlags": ["--fast"]
+
+  // ==========================================================================
+  // GO — LANGUAGE SERVER
+  // ==========================================================================
+
+  "go.formatTool": "default",
+
+  "gopls": {
+    "formatting.gofumpt": true
+  },
+
+  // ==========================================================================
+  // GO — CODE QUALITY & TESTING
+  // ==========================================================================
+
+  "go.lintTool": "golangci-lint-v2",
+  "go.lintOnSave": "off",
+  "go.testOnSave": false
 }
